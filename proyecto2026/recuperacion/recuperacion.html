@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recuperar Contraseña</title>
+
+  <!-- Mismas fuentes que el login -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="recuperacion.css"/>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card">
+      <p class="title">Recuperar Contraseña</p>
+      <p class="subtitle">Ingresá tu usuario y te enviamos un código por WhatsApp</p>
+
+      <!-- ══ PASO 1: Ingresar usuario y teléfono ══
+           Visible al inicio, se oculta tras enviar el código -->
+      <div id="paso1">
+
+        <!-- Campo usuario -->
+        <div class="field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16">
+            <path d="M13.106 7.222c0-2.967-2.249-5.032-5.482-5.032-3.35 0-5.646 2.318-5.646 5.702 0 3.493 2.235 5.708 5.762 5.708.862 0 1.689-.123 2.304-.335v-.862c-.43.199-1.354.328-2.29.328-2.926 0-4.813-1.88-4.813-4.798 0-2.844 1.921-4.881 4.594-4.881 2.735 0 4.608 1.688 4.608 4.156 0 1.682-.554 2.769-1.416 2.769-.492 0-.772-.28-.772-.76V5.206H8.923v.834h-.11c-.266-.595-.881-.964-1.6-.964-1.4 0-2.378 1.162-2.378 2.823 0 1.737.957 2.906 2.379 2.906.8 0 1.415-.39 1.709-1.087h.11c.081.67.703 1.148 1.503 1.148 1.572 0 2.57-1.415 2.57-3.643zm-7.177.704c0-1.197.54-1.907 1.456-1.907.93 0 1.524.738 1.524 1.907S8.308 9.84 7.371 9.84c-.895 0-1.442-.725-1.442-1.914z"/>
+          </svg>
+          <input id="inp-usuario" type="text" placeholder="Usuario" autocomplete="off"/>
+        </div>
+
+        <!-- Campo teléfono WhatsApp -->
+        <!-- Formato internacional sin + ni espacios: ej 5493814486087 -->
+        <div class="field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16">
+            <path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H5z"/>
+            <path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+          </svg>
+          <input id="inp-telefono" type="tel" placeholder="Teléfono WhatsApp (ej: 5493814486087)" autocomplete="off"/>
+        </div>
+
+        <!-- Botón que genera el código y abre WhatsApp -->
+        <button type="button" class="btn-principal" onclick="enviarCodigo()">
+          Enviar código por WhatsApp
+        </button>
+      </div>
+
+
+      <!-- ══ PASO 2: Verificar código y nueva contraseña ══
+           Oculto hasta que se envíe el código -->
+      <div id="paso2" style="display:none;">
+
+        <!-- Campo para ingresar el código recibido -->
+        <div class="field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16">
+            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.758 2.855L15 11.114V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.114l4.758-2.876L1 5.383v5.731z"/>
+          </svg>
+          <input id="inp-codigo" type="text" placeholder="Código de 6 dígitos" maxlength="6"/>
+        </div>
+
+        <!-- Campo nueva contraseña -->
+        <div class="field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16">
+            <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+          </svg>
+          <input id="inp-pass" type="password" placeholder="Nueva contraseña"/>
+        </div>
+
+        <!-- Campo confirmar contraseña -->
+        <div class="field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16">
+            <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+          </svg>
+          <input id="inp-pass2" type="password" placeholder="Confirmar contraseña"/>
+        </div>
+
+        <!-- Botón que verifica el código y cambia la contraseña -->
+        <button type="button" class="btn-principal" onclick="verificarYCambiar()">
+          Verificar y cambiar contraseña
+        </button>
+
+        <!-- Botón para volver al paso 1 si se equivocó -->
+        <button type="button" class="btn-volver" onclick="volverPaso1()">
+          ← Volver
+        </button>
+      </div>
+
+
+      <!-- Mensaje de error o éxito — lo llena el JS -->
+      <p id="msg" class="msg"></p>
+
+      <div class="divider"></div>
+
+      <!-- Link para volver al login -->
+      <!-- Cambiá la ruta si tu login está en otra carpeta -->
+      <p class="footer-link">
+        <a href="../login/login.html">← Volver al inicio de sesión</a>
+      </p>
+
+      <p class="footer-note">Benjamin Herrera</p>
+    </div>
+  </div>
+
+  <script src="recuperaion.js"></script>
+</body>
+</html>

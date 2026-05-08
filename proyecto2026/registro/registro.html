@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crear cuenta</title>
+  <link rel="stylesheet" href="./resgistro.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card">
+      <p class="title">Crear cuenta</p>
+      <p class="message">Registrate y accedé a todas las funciones.</p>
+
+      <!-- Nombre y Apellido en fila -->
+      <div class="flex">
+        <label>
+          <input id="inp-nombre" class="input" type="text" placeholder="" required />
+          <span>Nombre</span>
+        </label>
+        <label>
+          <input id="inp-apellido" class="input" type="text" placeholder="" required />
+          <span>Apellido</span>
+        </label>
+      </div>
+
+      <!-- Usuario -->
+      <label>
+        <input id="inp-usuario" class="input" type="text" placeholder="" required />
+        <span>Usuario</span>
+      </label>
+
+      <!-- Contraseña -->
+      <label>
+        <input id="inp-pass" class="input" type="password" placeholder="" required />
+        <span>Contraseña</span>
+      </label>
+
+      <!-- Confirmar contraseña -->
+      <label>
+        <input id="inp-pass2" class="input" type="password" placeholder="" required />
+        <span>Confirmar contraseña</span>
+      </label>
+
+      <!-- Teléfono WhatsApp -->
+      <label>
+        <input id="inp-telefono" class="input" type="tel" placeholder="" required />
+        <span>Teléfono (WhatsApp, ej: 5491112345678)</span>
+      </label>
+
+      <!--
+        BOTÓN ENVIAR CÓDIGO:
+        Al hacer clic llama a enviarCodigo().
+        Genera un código de 6 dígitos, lo guarda en localStorage
+        y abre WhatsApp con el código listo para enviar.
+        Luego muestra el campo de verificación.
+      -->
+      <button class="submit" onclick="enviarCodigo()">Enviar código de verificación</button>
+
+      <!-- Mensaje de error/éxito -->
+      <p id="msg" class="msg"></p>
+
+      <!--
+        SECCIÓN DE VERIFICACIÓN:
+        Oculta por defecto. Aparece después de enviar el código.
+        El usuario ingresa el código que recibió por WhatsApp.
+
+        *** CUANDO TENGAS verificacion.html LISTO:
+            Podés mover esta sección a una página separada.
+            En ese caso, en enviarCodigo() reemplazá
+            mostrarVerificacion() por:
+            window.location.href = 'verificacion.html';
+      -->
+      <div id="seccion-verificacion" class="verificacion-box" style="display:none;">
+        <label>
+          <input id="inp-codigo" class="input" type="text" placeholder="" maxlength="6" />
+          <span>Código de verificación</span>
+        </label>
+
+        <!--
+          BOTÓN VERIFICAR:
+          Llama a verificarCodigo().
+          Compara el código ingresado con el guardado en localStorage.
+          Si coincide, guarda el usuario y redirige al login.
+        -->
+        <button class="submit" onclick="verificarCodigo()">Verificar y crear cuenta</button>
+      </div>
+
+      <!-- Link para volver al login -->
+      <p class="signin">¿Ya tenés cuenta? <a href="../login/login.html">Iniciá sesión</a></p>
+      <div class="divider"></div>
+      <p class="footer-note">Benjamin Herrera</p>
+    </div>
+  </div>
+
+  <script src="registro.js"></script>
+</body>
+</html>

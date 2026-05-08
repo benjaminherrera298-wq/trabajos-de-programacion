@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BH Alfajores</title>
+
+  <!-- Fuentes: Playfair Display para títulos, Syne para texto -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       HEADER — Logo y nombre del emprendimiento
+       ══════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+
+      <!-- LOGO: reemplazá "logo.png" por la ruta real de tu imagen del logo -->
+      <img src="/pagina principal/imageness/WhatsApp Image 2026-05-02 at 9.56.58 PM.jpeg" alt="BH Alfajores" class="logo" />
+
+      <div class="header-text">
+        <h1 class="brand">BH Alfajores</h1>
+        <p class="tagline">·Hecho con amor</p>
+      </div>
+
+      <!-- Botón para abrir el panel de administración (esquina derecha) -->
+      <button class="btn-admin" onclick="abrirAdmin()">⚙ Admin</button>
+    </div>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════
+       CATÁLOGO — Lista de alfajores disponibles
+       Las tarjetas las genera JavaScript automáticamente
+       ══════════════════════════════════════════ -->
+  <main>
+    <section class="catalogo-section">
+      <h2 class="seccion-titulo">Nuestros Alfajores</h2>
+      <p class="seccion-sub">Elegí tus favoritos y armá tu pedido</p>
+
+      <!-- Contenedor vacío: JS inserta aquí una tarjeta por cada alfajor -->
+      <div id="catalogo" class="catalogo"></div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         CARRITO — Resumen del pedido
+         Aparece cuando el cliente agrega al menos 1 alfajor
+         ══════════════════════════════════════════ -->
+    <section class="carrito-section" id="carrito-section" style="display:none;">
+      <h2 class="seccion-titulo">Tu Pedido</h2>
+
+      <!-- JS llena esta lista con los productos elegidos -->
+      <div id="carrito-items" class="carrito-items"></div>
+
+      <!-- Resumen de precios -->
+      <div class="carrito-resumen">
+        <div class="resumen-fila">
+          <span>Subtotal</span>
+          <span id="subtotal">$0</span>
+        </div>
+        <!-- El envío es $500 si hay 1 alfajor, gratis si hay 2 o más -->
+        <div class="resumen-fila">
+          <span>Envío <small id="envio-nota"></small></span>
+          <span id="costo-envio">$0</span>
+        </div>
+        <div class="resumen-fila total-fila">
+          <span>TOTAL</span>
+          <span id="total">$0</span>
+        </div>
+      </div>
+
+      <!-- Forma de pago: el cliente elige entre efectivo o transferencia -->
+      <div class="pago-selector">
+        <p class="pago-titulo">Forma de pago</p>
+        <div class="pago-opciones">
+          <label class="pago-opcion">
+            <input type="radio" name="pago" value="Efectivo" checked /> Efectivo
+          </label>
+          <label class="pago-opcion">
+            <input type="radio" name="pago" value="Transferencia" /> Transferencia
+          </label>
+        </div>
+      </div>
+
+      <!-- Al hacer clic arma el mensaje y abre WhatsApp con el número de BH Alfajores -->
+      <button class="btn-whatsapp" onclick="enviarPedido()">
+        📲 Enviar pedido por WhatsApp
+      </button>
+
+      <!-- Vacía el carrito y vuelve al catálogo -->
+      <button class="btn-limpiar" onclick="limpiarCarrito()">Vaciar carrito</button>
+    </section>
+  </main>
+
+
+  <!-- ══════════════════════════════════════════
+       MODAL ADMIN — Panel de administración de stock
+       Código por defecto: 1234
+       Para cambiarlo: buscá CODIGO_ADMIN en main.js
+       ══════════════════════════════════════════ -->
+  <div id="modal-admin" class="modal" style="display:none;">
+    <div class="modal-box">
+
+      <!-- Paso 1: login del admin con código secreto -->
+      <div id="admin-login">
+        <h3 class="modal-titulo">Panel Admin</h3>
+        <p class="modal-sub">Ingresá el código de acceso</p>
+        <input id="admin-codigo" type="password" class="admin-input" placeholder="Código secreto" />
+        <p id="admin-error" class="admin-error"></p>
+        <div class="modal-btns">
+          <button class="btn-confirmar" onclick="verificarAdmin()">Entrar</button>
+          <button class="btn-cancelar" onclick="cerrarAdmin()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: panel de gestión (visible solo tras código correcto) -->
+      <div id="admin-panel" style="display:none;">
+        <h3 class="modal-titulo">Gestión de Stock</h3>
+        <p class="modal-sub">Modificá stock, precio y descripción de cada alfajor</p>
+
+        <!-- JS genera aquí un control por cada producto -->
+        <div id="admin-productos" class="admin-productos"></div>
+
+        <div class="modal-btns">
+          <button class="btn-confirmar" onclick="guardarAdmin()">💾 Guardar cambios</button>
+          <button class="btn-cancelar" onclick="cerrarAdmin()">Cerrar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       MODAL CONFIRMACIÓN DE ENTREGA
+       Aparece después de enviar el pedido por WhatsApp
+       Al confirmar, descuenta el stock en localStorage
+       ══════════════════════════════════════════ -->
+  <div id="modal-confirmacion" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3 class="modal-titulo">¿Confirmar entrega?</h3>
+      <p class="modal-sub">Hacé clic cuando entregaste el pedido. El stock se descuenta automáticamente.</p>
+      <div class="modal-btns">
+        <button class="btn-confirmar" onclick="confirmarEntrega()">✅ Entrega confirmada</button>
+        <button class="btn-cancelar" onclick="cerrarConfirmacion()">Todavía no</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fondo oscuro detrás de los modales — clic encima cierra todo -->
+  <div id="overlay" class="overlay" style="display:none;" onclick="cerrarTodo()"></div>
+
+
+  <!-- Script principal — va al final para que el DOM ya esté cargado -->
+  <script src="app.js"></script>
+</body>
+</html>

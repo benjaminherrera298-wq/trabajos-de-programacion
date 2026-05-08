@@ -1,0 +1,612 @@
+/* =============================================
+   style.css — BH Alfajores
+   Paleta: mostaza (#E8A317) + marrón oscuro (#3B1A0A)
+   Fuentes: Playfair Display (títulos) + Syne (texto)
+   ============================================= */
+
+/* ── Variables de color y fuentes ── */
+:root {
+  --mostaza:       #E8A317;   /* color principal */
+  --mostaza-dark:  #C98A10;   /* mostaza más oscura para hover */
+  --mostaza-light: #F5C355;   /* mostaza clara para detalles */
+  --marron:        #3B1A0A;   /* marrón oscuro — texto y fondos */
+  --marron-medio:  #5C2E10;   /* marrón medio */
+  --crema:         #FDF3E3;   /* fondo crema cálido */
+  --crema-dark:    #F5E6C8;   /* crema más oscura para cards */
+  --texto:         #2A1005;   /* texto principal muy oscuro */
+  --gris-suave:    #9E7A5A;   /* texto secundario */
+  --verde-wa:      #25D366;   /* verde WhatsApp */
+  --verde-wa-dark: #1DA851;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background-color: var(--crema);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+
+/* ══════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════ */
+.header {
+  background-color: var(--marron);
+  padding: 1rem 1.5rem;
+  /* Sombra cálida hacia abajo */
+  box-shadow: 0 4px 20px rgba(59, 26, 10, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* LOGO circular con borde mostaza */
+.logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--mostaza);
+  flex-shrink: 0;
+}
+
+.header-text {
+  flex: 1;
+}
+
+/* Nombre del emprendimiento */
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--mostaza);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+/* Subtítulo del header */
+.tagline {
+  font-size: 0.72rem;
+  color: var(--mostaza-light);
+  opacity: 0.8;
+  letter-spacing: 0.08em;
+}
+
+/* Botón Admin — pequeño, esquina derecha del header */
+.btn-admin {
+  background: transparent;
+  border: 1px solid var(--marron-medio);
+  color: var(--gris-suave);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-admin:hover {
+  border-color: var(--mostaza);
+  color: var(--mostaza);
+}
+
+
+/* ══════════════════════════════════════
+   SECCIÓN CATÁLOGO
+   ══════════════════════════════════════ */
+.catalogo-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1rem 1rem;
+}
+
+/* Título de cada sección */
+.seccion-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--marron);
+  margin-bottom: 0.3rem;
+}
+
+/* Subtítulo de cada sección */
+.seccion-sub {
+  font-size: 0.85rem;
+  color: var(--gris-suave);
+  margin-bottom: 1.5rem;
+}
+
+/* Contenedor de tarjetas — lista vertical */
+.catalogo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+
+/* ══════════════════════════════════════
+   TARJETA DE ALFAJOR
+   Generada por JS para cada producto
+   ══════════════════════════════════════ */
+.card {
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--crema-dark);
+  box-shadow: 0 2px 12px rgba(59, 26, 10, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 26, 10, 0.14);
+}
+
+/* Imagen del alfajor — ocupa el ancho completo de la tarjeta */
+/* IMÁGENES: cada producto tiene una propiedad "imagen" en main.js */
+/* Reemplazá el nombre del archivo por la ruta real de tu foto */
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--crema-dark); /* color de fondo si no carga la imagen */
+}
+
+/* Contenido de la tarjeta */
+.card-body {
+  padding: 1rem 1.2rem;
+}
+
+/* Fila superior: nombre + badge de stock */
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Nombre del alfajor */
+.card-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--marron);
+  line-height: 1.2;
+}
+
+/* Badge de stock disponible */
+.card-stock {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Stock disponible → verde suave */
+.stock-ok {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+/* Sin stock → rojo suave */
+.stock-cero {
+  background-color: #FFEBEE;
+  color: #C62828;
+}
+
+/* Descripción del alfajor */
+.card-desc {
+  font-size: 0.83rem;
+  color: var(--gris-suave);
+  margin-bottom: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Fila inferior: precio + controles de cantidad */
+.card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Precio del alfajor */
+.card-precio {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--marron);
+}
+
+/* Controles para sumar/restar cantidad */
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botones + y - */
+.btn-cantidad {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--mostaza);
+  background: transparent;
+  color: var(--marron);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1;
+}
+
+.btn-cantidad:hover {
+  background: var(--mostaza);
+  color: var(--marron);
+}
+
+/* Número de unidades elegidas */
+.cantidad-num {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--marron);
+  min-width: 20px;
+  text-align: center;
+}
+
+
+/* ══════════════════════════════════════
+   CARRITO / PEDIDO
+   ══════════════════════════════════════ */
+.carrito-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+/* Lista de ítems en el carrito */
+.carrito-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Cada fila de ítem en el carrito */
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--crema-dark);
+  font-size: 0.88rem;
+}
+
+.carrito-item-nombre {
+  font-weight: 600;
+  color: var(--marron);
+}
+
+.carrito-item-detalle {
+  color: var(--gris-suave);
+  font-size: 0.78rem;
+}
+
+/* Caja de totales */
+.carrito-resumen {
+  background: var(--marron);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Cada fila del resumen */
+.resumen-fila {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mostaza-light);
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+}
+
+.resumen-fila:last-child { margin-bottom: 0; }
+
+/* Fila del total — más grande */
+.total-fila {
+  border-top: 1px solid var(--marron-medio);
+  padding-top: 0.5rem;
+  margin-top: 0.3rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--mostaza);
+}
+
+/* Selector de forma de pago */
+.pago-selector {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--crema-dark);
+}
+
+.pago-titulo {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--marron);
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pago-opciones {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Cada opción de pago */
+.pago-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--marron);
+  cursor: pointer;
+}
+
+.pago-opcion input[type="radio"] {
+  accent-color: var(--mostaza);
+}
+
+/* Botón principal: Enviar por WhatsApp */
+.btn-whatsapp {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 12px;
+  border: none;
+  background-color: var(--verde-wa);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-bottom: 0.6rem;
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--verde-wa-dark);
+  transform: scale(1.02);
+}
+
+/* Botón secundario: vaciar carrito */
+.btn-limpiar {
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: transparent;
+  color: var(--gris-suave);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-limpiar:hover {
+  color: #c0392b;
+  border-color: #c0392b;
+}
+
+
+/* ══════════════════════════════════════
+   MODALES (Admin + Confirmación)
+   ══════════════════════════════════════ */
+
+/* Fondo oscuro semitransparente detrás del modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 200;
+}
+
+/* Contenedor centrado del modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 1rem;
+}
+
+/* Caja del modal */
+.modal-box {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.8rem 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(59, 26, 10, 0.3);
+}
+
+/* Título dentro del modal */
+.modal-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--marron);
+  margin-bottom: 0.3rem;
+}
+
+/* Subtítulo del modal */
+.modal-sub {
+  font-size: 0.8rem;
+  color: var(--gris-suave);
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
+}
+
+/* Input para el código admin */
+.admin-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  color: var(--marron);
+  outline: none;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.admin-input:focus {
+  border-color: var(--mostaza);
+}
+
+/* Mensaje de error en el login admin */
+.admin-error {
+  font-size: 0.78rem;
+  color: #c0392b;
+  min-height: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Fila de botones del modal */
+.modal-btns {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* Botón confirmar (mostaza) */
+.btn-confirmar {
+  flex: 1;
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--mostaza);
+  color: var(--marron);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-confirmar:hover { background: var(--mostaza-dark); }
+
+/* Botón cancelar (gris) */
+.btn-cancelar {
+  flex: 1;
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: transparent;
+  color: var(--gris-suave);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-cancelar:hover { color: var(--marron); }
+
+
+/* ══════════════════════════════════════
+   PANEL ADMIN — controles de cada producto
+   ══════════════════════════════════════ */
+.admin-productos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Cada bloque de producto en el admin */
+.admin-producto {
+  border: 1px solid var(--crema-dark);
+  border-radius: 10px;
+  padding: 0.9rem;
+  background: var(--crema);
+}
+
+/* Nombre del producto en el admin */
+.admin-producto-nombre {
+  font-weight: 700;
+  color: var(--marron);
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Fila de inputs en el admin */
+.admin-fila {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Label + input en el admin */
+.admin-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 80px;
+}
+
+.admin-campo label {
+  font-size: 0.7rem;
+  color: var(--gris-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Inputs del panel admin */
+.admin-campo input {
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.88rem;
+  color: var(--marron);
+  outline: none;
+  width: 100%;
+}
+
+.admin-campo input:focus {
+  border-color: var(--mostaza);
+}
+
+
+/* ══════════════════════════════════════
+   RESPONSIVE — ajustes para pantallas chicas
+   ══════════════════════════════════════ */
+@media (max-width: 480px) {
+  .brand { font-size: 1.1rem; }
+  .logo { width: 48px; height: 48px; }
+  .card-img { height: 160px; }
+  .seccion-titulo { font-size: 1.3rem; }
+}
